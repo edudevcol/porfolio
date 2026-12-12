@@ -3,7 +3,7 @@
 //   public/llms.txt
 //   index.html: el bloque estático (para quien no ejecuta JavaScript) y los datos estructurados JSON-LD
 // Uso: node scripts/generar-perfil.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const P = JSON.parse(readFileSync('public/perfil.json', 'utf8'));
 const URL = P.contacto.portafolio + '/';
@@ -109,6 +109,7 @@ Contacto / Contact: ${P.contacto.email} · ${P.contacto.linkedin} · ${P.contact
 - [Clean one-column PDF resume (English)](${P.contacto.cvPdfLimpioEn})
 - [CV en PDF, versión diseñada](${P.contacto.cvPdf})
 - [Portafolio interactivo](${URL})
+- [Versión para España y Europa (reubicación, permiso de trabajo)](${URL}es-es/)
 - Servidor MCP del perfil (solo lectura, para agentes): ${P.contacto.mcp} — tools: get_profile, get_experience, get_skills, list_projects, get_education, evaluate_job_fit, get_contact, ask_the_clone.
 
 ## Proyectos / Projects
@@ -161,6 +162,7 @@ ${li(`LinkedIn: <a href="${P.contacto.linkedin}">${P.contacto.linkedin.replace('
 ${li(`GitHub: <a href="${P.contacto.github}">${P.contacto.github.replace('https://', '')}</a>`)}
 ${li(`WhatsApp: <a href="https://wa.me/${P.contacto.whatsapp}">${tel}</a>`)}
 ${li(`Clon digital (avatar con IA, conversa en voz): <a href="${P.contacto.clonDigital}">${P.contacto.clonDigital.replace('https://', '')}</a>`)}
+${li(`Versión para España y Europa: <a href="/es-es/" hreflang="es-ES">portfolio.edudev.biz/es-es/</a>`)}
 ${li(`Hoja de vida: <a href="/Eduardo_Navarro_CV_ES.pdf">PDF (es)</a> · <a href="/Eduardo_Navarro_CV_EN.pdf">PDF (en)</a> · <a href="/EDUARDONAVARRO2025_CV.pdf">PDF diseñado</a> · <a href="/cv.md">texto (es)</a> · <a href="/cv.en.md">text (en)</a> · <a href="/perfil.json">JSON</a>`)}
         </ul>
 
@@ -207,4 +209,40 @@ const reemplazar = (ini, fin, contenido) => {
 reemplazar('<!-- PERFIL:JSONLD:INICIO -->', '<!-- PERFIL:JSONLD:FIN -->', `    <script type="application/ld+json">\n${JSON.stringify(grafo, null, 2)}\n    </script>`);
 reemplazar('<!-- PERFIL:ESTATICO:INICIO -->', '<!-- PERFIL:ESTATICO:FIN -->', bloque);
 writeFileSync('index.html', html);
-console.log('Generados: cv.md, cv.en.md, llms.txt, JSON-LD y bloque estático de index.html');
+
+// ---------- Versión para España y Europa: es-es/index.html ----------
+// Sale de index.html con otro título, descripción, dirección canónica, datos estructurados y texto de respaldo.
+// El contenido que ve el visitante lo cambia la propia app (region.ts) según la ruta.
+const URL_EU = URL + 'es-es/';
+const TIT_EU = `${P.nombreCompleto} · QA Automation y SDET · Reubicación en España`;
+const DESC_EU = 'Ingeniero QA Automation y SDET con agentes de IA (Playwright, MCP, Jira). Busco incorporarme en España con una empresa que tramite el permiso de trabajo. Portafolio y CV.';
+let eu = html;
+const sub = (re, nuevo) => { if (!re.test(eu)) throw new Error(`No se encontró ${re} en index.html`); eu = eu.replace(re, nuevo); };
+sub(/<title>.*<\/title>/, `<title>${esc(TIT_EU)}</title>`);
+sub(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(DESC_EU)}" />`);
+sub(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${URL_EU}" />`);
+sub(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(TIT_EU)}" />`);
+sub(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${esc(DESC_EU)}" />`);
+sub(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${URL_EU}" />`);
+sub(/<meta property="og:locale" content="es_CO" \/>/, '<meta property="og:locale" content="es_ES" />');
+sub(/<meta property="og:locale:alternate" content="en_US" \/>/, '<meta property="og:locale:alternate" content="en_GB" />');
+sub(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${esc(TIT_EU)}" />`);
+sub(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${esc(DESC_EU)}" />`);
+const grafoEU = structuredClone(grafo);
+const paginaEU = grafoEU['@graph'].find((x) => x['@id'] === URL + '#pagina');
+Object.assign(paginaEU, { '@id': URL_EU + '#pagina', url: URL_EU, name: `${P.nombreCompleto} · Perfil profesional (España y Europa)`, inLanguage: 'es-ES', description: DESC_EU });
+const reemplazarEU = (ini, fin, contenido) => {
+  const a = eu.indexOf(ini), b = eu.indexOf(fin);
+  if (a < 0 || b < 0) throw new Error(`Faltan los marcadores ${ini} / ${fin}`);
+  eu = eu.slice(0, a + ini.length) + '\n' + contenido + '\n' + eu.slice(b);
+};
+reemplazarEU('<!-- PERFIL:JSONLD:INICIO -->', '<!-- PERFIL:JSONLD:FIN -->', `    <script type="application/ld+json">\n${JSON.stringify(grafoEU, null, 2)}\n    </script>`);
+const bloqueEU = bloque
+  .replace(`<p><strong>${esc(t(P.titulo, 'es'))}</strong> — ${esc(P.ubicacion.ciudad)}, ${esc(P.ubicacion.pais)}</p>`,
+    `<p><strong>Ingeniero QA Automation · SDET · Agentic QA</strong> — ${esc(P.ubicacion.ciudad)}, ${esc(P.ubicacion.pais)} · disponible para reubicación en España y Europa</p>`)
+  .replace(/<li>Versión para España y Europa:[^\n]*<\/li>/, '<li>Versión para Latinoamérica: <a href="/">portfolio.edudev.biz</a></li>');
+if (bloqueEU === bloque) throw new Error('No se pudo adaptar el bloque estático para España');
+reemplazarEU('<!-- PERFIL:ESTATICO:INICIO -->', '<!-- PERFIL:ESTATICO:FIN -->', bloqueEU);
+mkdirSync('es-es', { recursive: true });
+writeFileSync('es-es/index.html', eu);
+console.log('Generados: cv.md, cv.en.md, llms.txt, JSON-LD y bloque estático de index.html, y es-es/index.html');

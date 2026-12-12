@@ -3,6 +3,29 @@ import { PROFILE, Icons } from '../constants';
 import { L } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
 import { iniciarLlamadaAvatar } from '../services/llamadaAvatar';
+import { ES_EUROPA } from '../region';
+
+// Versión para España y Europa (/es-es/): mismos hechos del perfil, dichos para quien contrata allá.
+const EUROPA = {
+  es: {
+    titulo: 'Ingeniero QA Automation · SDET · Agentic QA',
+    etiqueta: 'Disponibilidad · España y Europa',
+    texto: 'Disponibilidad casi inmediata para incorporarme en España o en otro país de Europa, en remoto, híbrido o presencial. Soy ciudadano colombiano y no tengo permiso de trabajo en España ni en la UE: busco empresas dispuestas a tramitarlo y a reubicarme con mi familia.',
+    roles: ['QA Automation Engineer', 'SDET', 'Agentic QA Engineer', 'AI Test Engineer', 'Ingeniero de IA conversacional y agentes de voz'],
+    enlace: 'Versión para Latinoamérica', enlaceHref: '/', enlaceLang: 'es',
+  },
+  en: {
+    titulo: 'QA Automation Engineer · SDET · Agentic QA',
+    etiqueta: 'Availability · Spain and Europe',
+    texto: 'Available almost immediately to join a team in Spain or elsewhere in Europe, remote, hybrid or on-site. I am a Colombian citizen without a work permit in Spain or the EU: I am looking for companies willing to sponsor the permit and relocate me with my family.',
+    roles: ['QA Automation Engineer', 'SDET', 'Agentic QA Engineer', 'AI Test Engineer', 'Conversational AI / voice agents engineer'],
+    enlace: 'Latin America version', enlaceHref: '/', enlaceLang: 'es',
+  },
+} as const;
+const ENLACE_EUROPA = {
+  es: '¿Buscas mi perfil para España y Europa? Ver la versión para España',
+  en: 'Looking for my profile for Spain and Europe? See the Spain version',
+} as const;
 
 const Hero: React.FC = () => {
   const { t, language } = useLanguage();
@@ -43,7 +66,7 @@ const Hero: React.FC = () => {
         </h1>
         
         <h2 className="text-2xl md:text-3xl font-bold text-slate-300 mb-5">
-          {L(PROFILE.title, language)}
+          {ES_EUROPA ? EUROPA[language].titulo : L(PROFILE.title, language)}
         </h2>
 
         {/* En qué me especializo, de un vistazo */}
@@ -84,7 +107,19 @@ const Hero: React.FC = () => {
         <p className="text-lg text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
           {heroTranslations.tagline}
         </p>
-        
+
+        {ES_EUROPA && (
+          <div className="max-w-2xl mx-auto mb-10 text-left rounded-2xl border border-primary-500/30 bg-slate-800/60 p-5">
+            <p className="text-xs font-bold tracking-[0.2em] uppercase text-primary-400 mb-2">{EUROPA[language].etiqueta}</p>
+            <p className="text-slate-200 leading-relaxed mb-3">{EUROPA[language].texto}</p>
+            <ul className="flex flex-wrap gap-2">
+              {EUROPA[language].roles.map((rol) => (
+                <li key={rol} className="px-3 py-1 rounded-full text-xs font-semibold text-slate-200 bg-slate-900 border border-slate-700">{rol}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
           <button type="button" onClick={iniciarLlamadaAvatar} className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-primary-600 to-purple-600 hover:from-primary-500 hover:to-purple-500 text-white rounded-xl font-bold transition-all shadow-lg shadow-primary-600/25 transform hover:-translate-y-1 flex items-center justify-center gap-2">
             <span>{heroTranslations.avatarButton}</span>
@@ -96,6 +131,15 @@ const Hero: React.FC = () => {
             {heroTranslations.contactButton}
           </a>
         </div>
+
+        {/* Enlace a la otra versión (los buscadores también lo siguen; no se redirige por ubicación) */}
+        <p className="mt-8 text-sm text-slate-500">
+          {ES_EUROPA ? (
+            <a href={EUROPA[language].enlaceHref} hrefLang="es" className="underline underline-offset-2 hover:text-slate-300">{EUROPA[language].enlace}</a>
+          ) : (
+            <a href="/es-es/" hrefLang="es-ES" className="underline underline-offset-2 hover:text-slate-300">{ENLACE_EUROPA[language]}</a>
+          )}
+        </p>
       </div>
     </section>
   );
