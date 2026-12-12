@@ -108,9 +108,7 @@ Contacto / Contact: ${P.contacto.email} · ${P.contacto.linkedin} · ${P.contact
 - [CV en PDF, versión limpia de una columna (español)](${P.contacto.cvPdfLimpioEs})
 - [Clean one-column PDF resume (English)](${P.contacto.cvPdfLimpioEn})
 - [CV en PDF, versión diseñada](${P.contacto.cvPdf})
-- [Portafolio interactivo](${URL})
-- [Versión para España y Europa (reubicación, permiso de trabajo)](${URL}es-es/)
-- Servidor MCP del perfil (solo lectura, para agentes): ${P.contacto.mcp} — tools: get_profile, get_experience, get_skills, list_projects, get_education, evaluate_job_fit, get_contact, ask_the_clone.
+- [Portafolio interactivo](${URL})- Servidor MCP del perfil (solo lectura, para agentes): ${P.contacto.mcp} — tools: get_profile, get_experience, get_skills, list_projects, get_education, evaluate_job_fit, get_contact, ask_the_clone.
 
 ## Proyectos / Projects
 
@@ -162,7 +160,6 @@ ${li(`LinkedIn: <a href="${P.contacto.linkedin}">${P.contacto.linkedin.replace('
 ${li(`GitHub: <a href="${P.contacto.github}">${P.contacto.github.replace('https://', '')}</a>`)}
 ${li(`WhatsApp: <a href="https://wa.me/${P.contacto.whatsapp}">${tel}</a>`)}
 ${li(`Clon digital (avatar con IA, conversa en voz): <a href="${P.contacto.clonDigital}">${P.contacto.clonDigital.replace('https://', '')}</a>`)}
-${li(`Versión para España y Europa: <a href="/es-es/" hreflang="es-ES">portfolio.edudev.biz/es-es/</a>`)}
 ${li(`Hoja de vida: <a href="/Eduardo_Navarro_CV_ES.pdf">PDF (es)</a> · <a href="/Eduardo_Navarro_CV_EN.pdf">PDF (en)</a> · <a href="/EDUARDONAVARRO2025_CV.pdf">PDF diseñado</a> · <a href="/cv.md">texto (es)</a> · <a href="/cv.en.md">text (en)</a> · <a href="/perfil.json">JSON</a>`)}
         </ul>
 
@@ -239,8 +236,7 @@ const reemplazarEU = (ini, fin, contenido) => {
 reemplazarEU('<!-- PERFIL:JSONLD:INICIO -->', '<!-- PERFIL:JSONLD:FIN -->', `    <script type="application/ld+json">\n${JSON.stringify(grafoEU, null, 2)}\n    </script>`);
 const bloqueEU = bloque
   .replace(`<p><strong>${esc(t(P.titulo, 'es'))}</strong> — ${esc(P.ubicacion.ciudad)}, ${esc(P.ubicacion.pais)}</p>`,
-    `<p><strong>Ingeniero QA Automation · SDET · Agentic QA</strong> — ${esc(P.ubicacion.ciudad)}, ${esc(P.ubicacion.pais)} · disponible para reubicación en España y Europa</p>`)
-  .replace(/<li>Versión para España y Europa:[^\n]*<\/li>/, '<li>Versión para Latinoamérica: <a href="/">portfolio.edudev.biz</a></li>');
+    `<p><strong>Ingeniero QA Automation · SDET · Agentic QA</strong> — ${esc(P.ubicacion.ciudad)}, ${esc(P.ubicacion.pais)} · disponible para reubicación en España y Europa</p>`);
 if (bloqueEU === bloque) throw new Error('No se pudo adaptar el bloque estático para España');
 reemplazarEU('<!-- PERFIL:ESTATICO:INICIO -->', '<!-- PERFIL:ESTATICO:FIN -->', bloqueEU);
 mkdirSync('es-es', { recursive: true });

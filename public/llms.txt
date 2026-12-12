@@ -12,9 +12,7 @@ Contacto / Contact: edudevcol@gmail.com · https://www.linkedin.com/in/eduardona
 - [CV en PDF, versión limpia de una columna (español)](https://portfolio.edudev.biz/Eduardo_Navarro_CV_ES.pdf)
 - [Clean one-column PDF resume (English)](https://portfolio.edudev.biz/Eduardo_Navarro_CV_EN.pdf)
 - [CV en PDF, versión diseñada](https://portfolio.edudev.biz/EDUARDONAVARRO2025_CV.pdf)
-- [Portafolio interactivo](https://portfolio.edudev.biz/)
-- [Versión para España y Europa (reubicación, permiso de trabajo)](https://portfolio.edudev.biz/es-es/)
-- Servidor MCP del perfil (solo lectura, para agentes): https://api.edudev.biz/mcp — tools: get_profile, get_experience, get_skills, list_projects, get_education, evaluate_job_fit, get_contact, ask_the_clone.
+- [Portafolio interactivo](https://portfolio.edudev.biz/)- Servidor MCP del perfil (solo lectura, para agentes): https://api.edudev.biz/mcp — tools: get_profile, get_experience, get_skills, list_projects, get_education, evaluate_job_fit, get_contact, ask_the_clone.
 
 ## Proyectos / Projects
 

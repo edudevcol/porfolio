@@ -12,19 +12,13 @@ const EUROPA = {
     etiqueta: 'Disponibilidad · España y Europa',
     texto: 'Disponibilidad casi inmediata para incorporarme en España o en otro país de Europa, en remoto, híbrido o presencial. Soy ciudadano colombiano y no tengo permiso de trabajo en España ni en la UE: busco empresas dispuestas a tramitarlo y a reubicarme con mi familia.',
     roles: ['QA Automation Engineer', 'SDET', 'Agentic QA Engineer', 'AI Test Engineer', 'Ingeniero de IA conversacional y agentes de voz'],
-    enlace: 'Versión para Latinoamérica', enlaceHref: '/', enlaceLang: 'es',
   },
   en: {
     titulo: 'QA Automation Engineer · SDET · Agentic QA',
     etiqueta: 'Availability · Spain and Europe',
     texto: 'Available almost immediately to join a team in Spain or elsewhere in Europe, remote, hybrid or on-site. I am a Colombian citizen without a work permit in Spain or the EU: I am looking for companies willing to sponsor the permit and relocate me with my family.',
     roles: ['QA Automation Engineer', 'SDET', 'Agentic QA Engineer', 'AI Test Engineer', 'Conversational AI / voice agents engineer'],
-    enlace: 'Latin America version', enlaceHref: '/', enlaceLang: 'es',
   },
-} as const;
-const ENLACE_EUROPA = {
-  es: '¿Buscas mi perfil para España y Europa? Ver la versión para España',
-  en: 'Looking for my profile for Spain and Europe? See the Spain version',
 } as const;
 
 const Hero: React.FC = () => {
@@ -131,15 +125,8 @@ const Hero: React.FC = () => {
             {heroTranslations.contactButton}
           </a>
         </div>
-
-        {/* Enlace a la otra versión (los buscadores también lo siguen; no se redirige por ubicación) */}
-        <p className="mt-8 text-sm text-slate-500">
-          {ES_EUROPA ? (
-            <a href={EUROPA[language].enlaceHref} hrefLang="es" className="underline underline-offset-2 hover:text-slate-300">{EUROPA[language].enlace}</a>
-          ) : (
-            <a href="/es-es/" hrefLang="es-ES" className="underline underline-offset-2 hover:text-slate-300">{ENLACE_EUROPA[language]}</a>
-          )}
-        </p>
+        {/* Sin enlaces visibles entre versiones, a propósito: cada visitante ve solo la suya. Los buscadores las
+            relacionan con las etiquetas hreflang del <head> y con el sitemap. */}
       </div>
     </section>
   );
