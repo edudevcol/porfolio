@@ -23,9 +23,9 @@ export interface Project {
   demoUrl?: string;
   features: Bilingual[];
   /** Para filtrar en la sección de proyectos. */
-  category?: 'agentes' | 'herramientas';
+  category?: 'agentes' | 'herramientas' | 'apps';
   /** Ilustración propia en lugar de una captura (proyectos sin demo pública). */
-  visual?: 'criterios' | 'ejecutor' | 'jira' | 'nodos' | 'avatar';
+  visual?: 'criterios' | 'ejecutor' | 'jira' | 'nodos' | 'avatar' | 'transporte';
   /** Fotos extra para el detalle (además de la imagen de portada). */
   galeria?: string[];
   /** Esquema que se muestra en el detalle debajo de las fotos (cuando la portada es una foto real). */

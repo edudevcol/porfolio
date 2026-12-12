@@ -194,7 +194,48 @@ const Nodos: React.FC = () => {
   );
 };
 
-const VISUALES: Record<Visual, React.FC> = { criterios: Criterios, ejecutor: Ejecutor, jira: Jira, nodos: Nodos, avatar: AvatarMcp };
+/** Mapa de transporte en 3D: un plano en perspectiva con líneas, paradas y una ciudad marcada. */
+const Transporte: React.FC = () => {
+  const en = useLanguage().language === 'en';
+  const paradas: [number, number, string][] = [[-150, -20, '#3fd0ff'], [-60, -62, '#3fd0ff'], [60, -10, '#3fd0ff'], [160, -30, '#3fd0ff'], [-140, 60, '#7cf0c5'], [0, 58, '#7cf0c5'], [80, 50, '#7cf0c5'], [-30, -110, '#fbbf24'], [-20, 100, '#fbbf24']];
+  return (
+    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" className="w-full h-full" role="img" aria-label={en ? "3D transit map with routes and stops" : "Mapa 3D de transporte con rutas y paradas"}>
+      <Fondo id="tr" from="#0b2a4d" to="#040a16" />
+      <g transform="translate(200 132) scale(1 0.52) rotate(-32)">
+        <rect x="-200" y="-200" width="400" height="400" rx="14" fill="#0b1830" fillOpacity="0.85" stroke="#3fd0ff" strokeOpacity="0.3" />
+        <rect x="-200" y="-200" width="400" height="400" rx="14" fill="url(#rejilla-tr)" />
+        <path d="M-150 -20C-80 -90 20 -70 60 -10S150 40 160 -30" fill="none" stroke="#3fd0ff" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <path d="M-140 60C-60 20 0 90 80 50S140 70 170 40" fill="none" stroke="#7cf0c5" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <path d="M-30 -110C-20 -40 -50 20 -20 100" fill="none" stroke="#fbbf24" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        {paradas.map(([x, y, c], i) => (
+          <circle key={i} cx={x} cy={y} r="5.5" fill="#0f172a" stroke={c} strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+        ))}
+        <circle r="5" fill="#e0f2fe">
+          <animateMotion dur="5s" repeatCount="indefinite" path="M-150 -20C-80 -90 20 -70 60 -10S150 40 160 -30" />
+        </circle>
+      </g>
+      {[[132, 96], [262, 84], [300, 150]].map(([x, y], i) => (
+        <g key={i} transform={`translate(${x} ${y})`}>
+          <circle r="5" fill="#3fd0ff" stroke="#fff" strokeWidth="1.5" />
+          <circle r="5" fill="none" stroke="#3fd0ff" strokeOpacity="0.6" strokeWidth="2">
+            <animate attributeName="r" values="5;16;5" dur="2.4s" begin={`${i * 0.6}s`} repeatCount="indefinite" />
+            <animate attributeName="stroke-opacity" values="0.6;0;0.6" dur="2.4s" begin={`${i * 0.6}s`} repeatCount="indefinite" />
+          </circle>
+        </g>
+      ))}
+      <g transform="translate(22 24)">
+        <rect width="46" height="24" rx="12" fill="#0b1426" stroke="#3fd0ff" strokeOpacity="0.6" />
+        <text x="23" y="16.5" textAnchor="middle" fontSize="12" fontWeight="700" fill="#e0f2fe" fontFamily="ui-sans-serif, system-ui">3D</text>
+      </g>
+      <g transform="translate(22 204)">
+        <rect width={en ? 150 : 168} height="22" rx="11" fill="#0b1426" stroke="#ffffff" strokeOpacity="0.15" />
+        <text x={en ? 75 : 84} y="15" textAnchor="middle" fontSize="10.5" fill="#cbd5e1" fontFamily="ui-sans-serif, system-ui">{en ? 'lines · stops · trips' : 'líneas · paradas · viajes'}</text>
+      </g>
+    </svg>
+  );
+};
+
+const VISUALES: Record<Visual, React.FC> = { criterios: Criterios, ejecutor: Ejecutor, jira: Jira, nodos: Nodos, avatar: AvatarMcp, transporte: Transporte };
 
 interface Props { project: Pick<Project, 'title' | 'image' | 'visual'>; className?: string; }
 

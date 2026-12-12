@@ -178,6 +178,25 @@ export const INITIAL_PROJECTS: Project[] = [
       { es: "Nunca inventa un dato cuando una herramienta falla", en: "Never makes up data when a tool fails" }
     ]
   },
+  // ── Proyecto propio, en construcción: se describe a nivel general, sin cifras ni avances exactos ──
+  {
+    id: "9",
+    title: { es: "Via Urbo", en: "Via Urbo" },
+    shortDescription: { es: "Transporte público en 3D, ciudad por ciudad: líneas, paradas y cómo llegar. Proyecto en construcción.", en: "Public transport in 3D, city by city: lines, stops and how to get there. Work in progress." },
+    fullDescription: { es: "Proyecto propio, en construcción: apps web de transporte público, una por ciudad, con mapas en 3D. Sirven para ver las líneas y las paradas, planear cómo llegar de un punto a otro y consultar cada línea. Usan datos abiertos y fuentes oficiales, y cada ciudad se publica con su propia dirección y pasa por una verificación automática. Va creciendo ciudad a ciudad y está pensado para que cada línea se pueda encontrar en los buscadores.", en: "My own project, work in progress: public transport web apps, one per city, with 3D maps. They show lines and stops, help plan how to get from one point to another and let you look up each line. They use open data and official sources, and each city is published at its own address and goes through an automatic check. It grows city by city and each line is designed to be findable in search engines." },
+    technologies: ["React", "Three.js", "MapLibre", "Python", { es: "Datos abiertos (GTFS)", en: "Open data (GTFS)" }, "PWA", "Vercel"],
+    image: "",
+    category: "apps",
+    visual: "transporte",
+    demoUrl: "https://viaurbo.com",
+    features: [
+      { es: "Mapas en 3D con las líneas y las paradas de cada ciudad", en: "3D maps with each city's lines and stops" },
+      { es: "Una app independiente por ciudad, cada una en su propia dirección", en: "One independent app per city, each at its own address" },
+      { es: "Datos abiertos y fuentes oficiales", en: "Open data and official sources" },
+      { es: "Una página por línea, pensada para los buscadores", en: "One page per line, designed for search engines" },
+      { es: "Verificación automática de cada ciudad", en: "Automatic check of every city" }
+    ]
+  },
   // ── Herramientas con demo pública ──
   {
     id: "1",

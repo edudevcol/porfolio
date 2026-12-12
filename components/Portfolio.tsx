@@ -9,7 +9,7 @@ import { track } from '@vercel/analytics/react';
 import { iniciarLlamadaAvatar } from '../services/llamadaAvatar';
 
 // Clave versionada: una lista guardada de antes taparía los proyectos nuevos de constants.tsx.
-const CLAVE_PROYECTOS = 'portfolio_projects_v2';
+const CLAVE_PROYECTOS = 'portfolio_projects_v3';
 
 // Los tres agentes del flujo (verifica → ejecuta → reporta) se muestran arriba, en el diagrama; no se repiten en la cuadrícula.
 const IDS_FLUJO = ['4', '5', '6'];
@@ -219,7 +219,7 @@ const Portfolio: React.FC = () => {
                 <ProjectVisual project={project} className="transform group-hover:scale-110 transition-transform duration-500" />
                 {project.category && (
                   <span className={`absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-sm border ${project.category === 'agentes' ? 'bg-primary-600/80 border-primary-400/50 text-white' : 'bg-slate-950/75 border-slate-600 text-slate-200'}`}>
-                    {project.category === 'agentes' ? portfolioTranslations.filterAgents : portfolioTranslations.filterTools}
+                    {project.category === 'agentes' ? portfolioTranslations.filterAgents : project.category === 'apps' ? portfolioTranslations.filterApps : portfolioTranslations.filterTools}
                   </span>
                 )}
                 <div className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">

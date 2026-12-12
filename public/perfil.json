@@ -384,6 +384,27 @@
       ],
       "demo": "https://tdm-generator-ai.vercel.app",
       "repo": "https://github.com/edudevcol/tdm-generator-ai"
+    },
+    {
+      "id": "via-urbo",
+      "nombre": {
+        "es": "Via Urbo",
+        "en": "Via Urbo"
+      },
+      "resumen": {
+        "es": "Proyecto propio en construcción: apps web de transporte público en 3D, una por ciudad, con líneas, paradas y viajes. Usan datos abiertos y fuentes oficiales y cada ciudad pasa por una verificación automática.",
+        "en": "Own project, work in progress: public transport web apps in 3D, one per city, with lines, stops and trips. They use open data and official sources and each city goes through an automatic check."
+      },
+      "stack": [
+        "React",
+        "Three.js",
+        "MapLibre",
+        "Python",
+        "GTFS",
+        "PWA",
+        "Vercel"
+      ],
+      "demo": "https://viaurbo.com"
     }
   ],
   "formacion": [

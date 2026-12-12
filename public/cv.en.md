@@ -90,6 +90,7 @@ Internal title: Software Testing Analyst, level N3 (equivalent to Senior QA Auto
 - **AI Test Case Generator** — Test cases from requirements with LLMs and export to Jira. Stack: React, Jira, Gemini AI, Express, Node.js. Demo: https://ai-test-cases-generator-bay.vercel.app · Repo: https://github.com/edudevcol/ai-test-cases-generator
 - **AI Script Generator Playwright** — Playwright scripts from natural language. Stack: Playwright, TypeScript, LLM, OpenAI/Gemini. Demo: https://playwright-ai-wlz9.vercel.app · Repo: https://github.com/edudevcol/playwright-ai
 - **AI Test Data Generator** — Synthetic, anonymous test data with LLMs. Stack: React, Node.js, Gemini AI, JSON. Demo: https://tdm-generator-ai.vercel.app · Repo: https://github.com/edudevcol/tdm-generator-ai
+- **Via Urbo** — Own project, work in progress: public transport web apps in 3D, one per city, with lines, stops and trips. They use open data and official sources and each city goes through an automatic check. Stack: React, Three.js, MapLibre, Python, GTFS, PWA, Vercel. Demo: https://viaurbo.com
 
 ## How the agents work and estimated impact
 

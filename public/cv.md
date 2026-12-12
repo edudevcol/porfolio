@@ -90,6 +90,7 @@ Cargo interno: Analista de Pruebas de Software N3 (equivalente a Senior QA Autom
 - **AI Test Case Generator** — Casos de prueba desde requisitos con LLMs y exportación a Jira. Stack: React, Jira, Gemini AI, Express, Node.js. Demo: https://ai-test-cases-generator-bay.vercel.app · Repo: https://github.com/edudevcol/ai-test-cases-generator
 - **AI Script Generator Playwright** — Scripts Playwright a partir de lenguaje natural. Stack: Playwright, TypeScript, LLM, OpenAI/Gemini. Demo: https://playwright-ai-wlz9.vercel.app · Repo: https://github.com/edudevcol/playwright-ai
 - **AI Test Data Generator** — Datos de prueba sintéticos y anónimos con LLMs. Stack: React, Node.js, Gemini AI, JSON. Demo: https://tdm-generator-ai.vercel.app · Repo: https://github.com/edudevcol/tdm-generator-ai
+- **Via Urbo** — Proyecto propio en construcción: apps web de transporte público en 3D, una por ciudad, con líneas, paradas y viajes. Usan datos abiertos y fuentes oficiales y cada ciudad pasa por una verificación automática. Stack: React, Three.js, MapLibre, Python, GTFS, PWA, Vercel. Demo: https://viaurbo.com
 
 ## Cómo trabajan los agentes e impacto estimado
 
